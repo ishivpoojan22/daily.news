@@ -66,14 +66,14 @@ async function ExploreResults({
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
-      <div className="order-2 lg:order-1">
+    <div className="flex flex-col gap-10 lg:flex-row">
+      <div className="order-2 lg:order-1 lg:w-64 lg:shrink-0">
         <Sidebar
           activeCategory={category}
           buildHref={(slug) => hrefWith({ category: slug })}
         />
       </div>
-      <div className="order-1 lg:order-2">
+      <div className="order-1 min-w-0 flex-1 lg:order-2">
         {category && (
           <h2 className="mb-4 text-xl font-semibold">{getCategory(category)?.name}</h2>
         )}
@@ -98,9 +98,9 @@ async function ExploreResults({
 
 function ExploreFallback() {
   return (
-    <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
-      <Skeleton className="order-2 h-96 lg:order-1" />
-      <div className="order-1 space-y-6 lg:order-2">
+    <div className="flex flex-col gap-10 lg:flex-row">
+      <Skeleton className="order-2 h-96 lg:order-1 lg:w-64 lg:shrink-0" />
+      <div className="order-1 min-w-0 flex-1 space-y-6 lg:order-2">
         <Skeleton className="h-10 w-full" />
         <NewsGridSkeleton />
       </div>

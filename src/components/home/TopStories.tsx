@@ -1,25 +1,42 @@
-import { Flame } from "lucide-react";
+import { ArrowRight, Flame } from "lucide-react";
+import Link from "next/link";
 import { getFeaturedNews } from "@/data/mockNews";
-import { NewsCard } from "@/components/shared/NewsCard";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import { TopStoryCard } from "@/components/shared/TopStoryCard";
 
 export function TopStories() {
-  const [lead, ...rest] = getFeaturedNews(3);
-  if (!lead) return null;
+  const stories = getFeaturedNews(6);
+  if (stories.length === 0) return null;
 
   return (
-    <section className="container-page py-16">
-      <SectionHeading
-        title="Top stories"
-        icon={<Flame className="size-6 text-orange-500" />}
-      />
-      <div className="grid gap-6 lg:grid-cols-5">
-        <NewsCard article={lead} variant="featured" className="lg:col-span-3" />
-        <div className="grid gap-6 lg:col-span-2">
-          {rest.map((article) => (
-            <NewsCard key={article.id} article={article} />
-          ))}
+    <section
+      aria-labelledby="top-stories-heading"
+      className="space-y-4 border-b border-border pb-5"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <span aria-hidden className="mt-0.5 h-16 w-2 shrink-0 rounded-full bg-primary" />
+          <div>
+            <div id="top-stories-heading" className="flex items-center gap-2 text-3xl font-bold tracking-tight">
+              <Flame className="size-9 text-orange-400" />
+              Top Stories
+            </div>
+            <p className="mt-0.5 text-md text-muted">
+              The most important tech updates, handpicked for you.
+            </p>
+          </div>
         </div>
+        <Link
+          href="/explore"
+          className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-accent hover:text-foreground sm:inline-flex"
+        >
+          View all top stories <ArrowRight className="size-3.5" />
+        </Link>
+      </div>
+
+      <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {stories.map((article, index) => (
+          <TopStoryCard key={article.id} article={article} priority={index < 3} />
+        ))}
       </div>
     </section>
   );

@@ -20,19 +20,19 @@ export function CategorySection() {
           <Link
             key={category.slug}
             href={`/category/${category.slug}`}
-            className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-xl p-4 text-white"
+            className="relative flex aspect-square flex-col justify-end overflow-hidden rounded-xl p-4 text-white"
           >
             <Image
               src={category.image}
               alt=""
               fill
               sizes="(min-width: 768px) 25vw, 50vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/10" />
+            <div className="absolute inset-0 bg-black opacity-60" />
             <div className="relative">
               <h3 className="font-semibold">{category.name}</h3>
-              <p className="text-xs text-white/75">
+              <p className="text-xs text-white">
                 {getNewsByCategory(category.slug).length} articles
               </p>
             </div>

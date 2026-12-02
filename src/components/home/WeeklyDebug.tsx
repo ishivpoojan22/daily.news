@@ -1,51 +1,55 @@
-import { ArrowRight, Bug, Lightbulb } from "lucide-react";
+import { ArrowRight, CalendarDays, Mail } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { getLatestWeeklyDebug } from "@/data/mockWeeklyDebug";
 import { formatDate } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/Button";
 
 export function WeeklyDebug() {
   const issue = getLatestWeeklyDebug();
 
   return (
-    <section className="container-page py-16">
-      <div className="grid overflow-hidden rounded-2xl bg-zinc-900 text-white lg:grid-cols-2 dark:bg-zinc-900/60 dark:ring-1 dark:ring-zinc-800">
-        <div className="space-y-5 p-8 sm:p-12">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
-            <Bug className="size-3.5" /> Weekly Debug · Issue #{issue.issueNumber}
+    <section className="rounded-xl border border-border bg-card p-3">
+      <h2 className="flex items-center gap-2 text-lg font-bold">
+        <Mail className="size-4 text-accent" />
+        The Weekly Debug
+      </h2>
+      <p className="mt-1 text-sm leading-relaxed text-muted">
+        A curated roundup of the biggest tech stories, trends and tools — every Sunday.
+      </p>
+      <Link
+        href={`/weekly-debug/${issue.slug}`}
+        className="mt-3 flex gap-3 rounded-lg border border-border bg-background p-2.5 hover:border-accent"
+      >
+        <Image
+          src={issue.coverImage}
+          alt=""
+          width={56}
+          height={64}
+          className="h-16 w-14 shrink-0 rounded-md object-cover"
+        />
+        <span className="min-w-0">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+            <span className="rounded bg-accent px-1.5 py-0.5 font-semibold text-background">
+              Issue #{issue.issueNumber}
+            </span>
+            <span>{formatDate(issue.publishedAt)}</span>
           </span>
-          <h2 className="text-3xl font-bold tracking-tight">{issue.title}</h2>
-          <p className="text-white/70">{issue.summary}</p>
-          <p className="text-sm text-white/50">{formatDate(issue.publishedAt)}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href={`/weekly-debug/${issue.slug}`}
-              className={buttonVariants({ size: "lg" })}
-            >
-              Read this issue <ArrowRight className="size-4" />
-            </Link>
-            <Link
-              href="/weekly-debug"
-              className={buttonVariants({
-                size: "lg",
-                variant: "ghost",
-                className: "text-white hover:bg-white/10 dark:hover:bg-white/10",
-              })}
-            >
-              All issues
-            </Link>
-          </div>
-        </div>
-        <div className="space-y-4 border-t border-white/10 bg-white/5 p-8 sm:p-12 lg:border-l lg:border-t-0">
-          <h3 className="flex items-center gap-2 font-semibold">
-            <Lightbulb className="size-4 text-amber-400" /> Tip of the week: {issue.tip.title}
-          </h3>
-          <pre className="overflow-x-auto rounded-lg bg-black/50 p-4 font-mono text-sm text-emerald-300">
-            <code>{issue.tip.code}</code>
-          </pre>
-          <p className="text-sm text-white/70">{issue.tip.explanation}</p>
-        </div>
-      </div>
+          <span className="mt-1.5 block text-sm font-semibold leading-snug">
+            {issue.title}
+          </span>
+          <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-accent">
+            Read the latest issue <ArrowRight className="size-3" />
+          </span>
+        </span>
+      </Link>
+      <Link
+        href="/weekly-debug"
+        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-foreground"
+      >
+        <CalendarDays className="size-3" />
+        View past issues
+        <ArrowRight className="size-3" />
+      </Link>
     </section>
   );
 }

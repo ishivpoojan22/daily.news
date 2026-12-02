@@ -24,7 +24,7 @@ export function FeaturesSection() {
       <div className="grid gap-6 md:grid-cols-3">
         {features.map(({ icon: Icon, title, description }) => (
           <div key={title} className="rounded-xl border border-border bg-card p-6">
-            <div className="mb-4 inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div className="mb-4 inline-flex size-10 items-center justify-center rounded-lg bg-surface text-primary">
               <Icon className="size-5" />
             </div>
             <h3 className="font-semibold">{title}</h3>

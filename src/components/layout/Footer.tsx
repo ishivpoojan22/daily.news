@@ -7,7 +7,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border bg-zinc-50 dark:bg-zinc-950">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[2fr_repeat(3,1fr)]">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div className="space-y-4">
           <Logo />
           <p className="max-w-sm text-sm text-muted">{siteConfig.description}</p>

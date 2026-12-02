@@ -34,7 +34,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="absolute inset-x-0 top-16 border-b border-border bg-background px-4 py-4 shadow-lg"
+          className="absolute inset-x-0 top-full border-b border-border bg-background px-4 py-4 shadow-lg"
         >
           <ul className="space-y-1">
             {mainNav.map((item) => {
@@ -49,7 +49,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                     className={cn(
                       "block rounded-lg px-3 py-2 font-medium",
                       active
-                        ? "bg-primary/10 text-primary"
+                        ? "bg-surface text-primary"
                         : "hover:bg-zinc-100 dark:hover:bg-zinc-900",
                     )}
                   >

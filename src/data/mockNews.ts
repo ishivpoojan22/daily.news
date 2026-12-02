@@ -81,6 +81,7 @@ export const mockNews: NewsArticle[] = [
     image: "/images/ai-ml.svg",
     tags: ["llm", "on-device", "benchmarks"],
     views: 52300,
+    featured: true,
     trending: true,
   },
   {
@@ -101,6 +102,7 @@ export const mockNews: NewsArticle[] = [
     image: "/images/devops.svg",
     tags: ["kubernetes", "containers", "platform"],
     views: 21800,
+    featured: true,
   },
   {
     id: "6",
@@ -120,6 +122,7 @@ export const mockNews: NewsArticle[] = [
     image: "/images/mobile.svg",
     tags: ["swift", "ios", "concurrency"],
     views: 14600,
+    featured: true,
   },
   {
     id: "7",
@@ -260,11 +263,11 @@ export function getFeaturedNews(limit = 3): NewsArticle[] {
     .slice(0, limit);
 }
 
-export function getTrendingNews(limit = 5): NewsArticle[] {
-  return [...mockNews]
+export function getTrendingNews(limit?: number): NewsArticle[] {
+  const articles = [...mockNews]
     .filter((article) => article.trending)
-    .sort((a, b) => b.views - a.views)
-    .slice(0, limit);
+    .sort((a, b) => b.views - a.views);
+  return limit === undefined ? articles : articles.slice(0, limit);
 }
 
 export function getLatestNews(limit = 6): NewsArticle[] {

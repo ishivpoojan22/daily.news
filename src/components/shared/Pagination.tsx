@@ -48,7 +48,7 @@ export function Pagination({
           className={cn(
             linkClasses,
             page === currentPage &&
-              "border-primary bg-primary text-white hover:bg-primary/90 dark:hover:bg-primary/90",
+              "border-primary bg-primary text-white hover:opacity-90",
           )}
         >
           {page}

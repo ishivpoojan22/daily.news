@@ -28,7 +28,7 @@ export function Sidebar({
               className={cn(
                 itemClasses,
                 !activeCategory
-                  ? "bg-primary/10 font-semibold text-primary"
+                  ? "bg-surface font-semibold text-primary"
                   : "hover:bg-zinc-100 dark:hover:bg-zinc-900",
               )}
             >
@@ -45,7 +45,7 @@ export function Sidebar({
                   className={cn(
                     itemClasses,
                     active
-                      ? "bg-primary/10 font-semibold text-primary"
+                      ? "bg-surface font-semibold text-primary"
                       : "hover:bg-zinc-100 dark:hover:bg-zinc-900",
                   )}
                 >

@@ -6,11 +6,7 @@ import { buttonVariants } from "@/components/ui/Button";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/10 via-transparent to-transparent"
-      />
+    <section className="border-b border-border">
       <div className="container-page py-20 text-center sm:py-28">
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted">
           <Sparkles className="size-3.5 text-primary" />
@@ -18,7 +14,7 @@ export function HeroSection() {
         </span>
         <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
           The news feed for people who{" "}
-          <span className="bg-gradient-to-r from-primary to-sky-500 bg-clip-text text-transparent">
+          <span className="text-primary">
             ship software
           </span>
         </h1>

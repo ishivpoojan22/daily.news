@@ -43,7 +43,7 @@ export default async function WeeklyDebugIssuePage({
         <ArrowLeft className="size-4" /> All issues
       </Link>
 
-      <div className="relative mb-8 aspect-[21/9] overflow-hidden rounded-2xl">
+      <div className="relative mb-8 aspect-video overflow-hidden rounded-2xl">
         <Image src={issue.coverImage} alt="" fill priority sizes="768px" className="object-cover" />
       </div>
 
@@ -81,10 +81,10 @@ export default async function WeeklyDebugIssuePage({
         <h2 className="flex items-center gap-2 text-xl font-bold">
           <Lightbulb className="size-5 text-amber-400" /> Debug tip: {issue.tip.title}
         </h2>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-black/50 p-4 font-mono text-sm text-emerald-300">
+        <pre className="mt-4 overflow-x-auto rounded-lg bg-black p-4 font-mono text-sm text-emerald-300">
           <code>{issue.tip.code}</code>
         </pre>
-        <p className="mt-4 text-white/70">{issue.tip.explanation}</p>
+        <p className="mt-4 text-white">{issue.tip.explanation}</p>
       </section>
 
       <nav aria-label="Issue navigation" className="mt-12 flex justify-between gap-4 border-t border-border pt-6 text-sm">

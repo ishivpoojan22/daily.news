@@ -31,12 +31,12 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
     <>
       <section className="relative overflow-hidden text-white">
         <Image src={category.image} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black opacity-60" />
         <div className="container-page relative py-20">
-          <p className="text-sm font-semibold uppercase tracking-widest text-white/70">Category</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-white">Category</p>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{category.name}</h1>
-          <p className="mt-3 max-w-xl text-white/80">{category.description}</p>
-          <p className="mt-4 text-sm text-white/60">
+          <p className="mt-3 max-w-xl text-white">{category.description}</p>
+          <p className="mt-4 text-sm text-white">
             {articles.length} {articles.length === 1 ? "article" : "articles"}
           </p>
         </div>

@@ -32,7 +32,7 @@ export function SectionHeading({
           className="group inline-flex items-center gap-1 text-sm font-semibold text-primary"
         >
           {linkLabel}
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="size-4" />
         </Link>
       )}
     </div>

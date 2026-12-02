@@ -1,31 +1,37 @@
-import { TrendingUp } from "lucide-react";
+import { ArrowUpRight, Flame } from "lucide-react";
 import Link from "next/link";
 import { getTrendingNews } from "@/data/mockNews";
 import { formatNumber } from "@/lib/utils";
-import { CategoryBadge } from "@/components/shared/CategoryBadge";
+import { getCategory } from "@/config/categories";
 
 export function TrendingNews({ limit = 5 }: { limit?: number }) {
   const articles = getTrendingNews(limit);
 
   return (
-    <section className="rounded-xl border border-border bg-card p-6">
-      <h2 className="mb-5 flex items-center gap-2 text-lg font-bold">
-        <TrendingUp className="size-5 text-primary" />
-        Trending now
-      </h2>
-      <ol className="space-y-5">
+    <section aria-labelledby="trending-heading">
+      <div className="mb-3">
+        <h2 id="trending-heading" className="flex items-center gap-2 text-lg font-bold">
+          <Flame className="size-4 text-orange-400" />
+          Trending
+        </h2>
+        <p className="mt-0.5 pl-6 text-sm text-muted">Most read and discussed this week.</p>
+      </div>
+      <ol className="divide-y divide-border">
         {articles.map((article, index) => (
-          <li key={article.id} className="group flex gap-4">
-            <span className="text-3xl font-extrabold leading-none text-zinc-200 dark:text-zinc-800">
-              {String(index + 1).padStart(2, "0")}
+          <li key={article.id} className="flex items-start gap-2.5 py-2">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-surface text-sm font-bold text-foreground">
+              {index + 1}
             </span>
-            <div className="space-y-1">
-              <CategoryBadge category={article.category} />
-              <h3 className="text-sm font-semibold leading-snug group-hover:text-primary">
-                <Link href={`/news/${article.slug}`}>{article.title}</Link>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm font-semibold leading-snug">
+                <Link href={`/news/${article.slug}`} scroll={false} className="hover:text-accent">{article.title}</Link>
               </h3>
-              <p className="text-xs text-muted">{formatNumber(article.views)} views</p>
+              <p className="mt-1 text-xs text-muted">
+                {formatNumber(article.views)} reads <span className="px-1">·</span>
+                {getCategory(article.category)?.name}
+              </p>
             </div>
+            <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-muted" />
           </li>
         ))}
       </ol>

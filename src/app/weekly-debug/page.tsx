@@ -15,7 +15,7 @@ export default function WeeklyDebugPage() {
   return (
     <div className="container-page max-w-4xl py-12">
       <header className="mb-12">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+        <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary">
           <Bug className="size-3.5" /> Every Sunday
         </span>
         <h1 className="mt-4 text-4xl font-extrabold tracking-tight">Weekly Debug</h1>
@@ -30,17 +30,17 @@ export default function WeeklyDebugPage() {
           <li key={issue.slug}>
             <Link
               href={`/weekly-debug/${issue.slug}`}
-              className="group block rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-lg hover:shadow-zinc-900/5"
+              className="block rounded-xl border border-border bg-card p-6 hover:shadow-lg"
             >
               <div className="flex items-center justify-between text-sm text-muted">
                 <span className="font-mono">Issue #{issue.issueNumber}</span>
                 <time dateTime={issue.publishedAt}>{formatDate(issue.publishedAt)}</time>
               </div>
-              <h2 className="mt-2 text-xl font-bold group-hover:text-primary">{issue.title}</h2>
+              <h2 className="mt-2 text-xl font-bold">{issue.title}</h2>
               <p className="mt-2 text-muted">{issue.summary}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
                 Read issue
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="size-4" />
               </span>
             </Link>
           </li>
